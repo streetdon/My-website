@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Street Hub - Contact</title>
+  <style>
+    body {
+      text-align: left;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 36px;
+      margin: 0;
+    }
+     .nav {
+            background-color: #34495e;
+            text-align: center;
+            padding: 10px 0;
+        }
+      .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+      .nav a:hover {
+            color: #ecf0f1;
+        }
+    .content {
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .content h1 {
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    .content ul {
+      list-style: none;
+      padding: 0;
+    }
+    .content li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+    .content li:before {
+      content: "•";
+      color: #3498db;
+      position: absolute;
+      left: 0;
+    }
+    .content a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    .content a:hover {
+      color: #2c3e50;
+    }
+    .cta {
+      background-color: #3498db;
+      color: #fff;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+      text-decoration: none;
+    }
+    .cta:hover {
+      background-color: #2c3e50;
+    }
+    .footer {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      clear: both;
+    }
+    input[type="text"], input[type="email"], input[type="number"], textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    button[type="submit"] {
+      background-color: #3498db;
+      color: #fff;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    button[type="submit"]:hover {
+      background-color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Get in Touch</h1>
+  </div>
+  <div class="nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="content">
+    <h1>Contact Information</h1>
+    <p>Email: <a href="mailto: streetdon096@gmail.com">streetdon096@gmail.com</a></p>
+    <p>Phone: <a href="tel:+233247774282">+233247774282</a></p>
+    <p>Address: Kasoa, Ghana</p>
+    <h1>Send Us a Message</h1>
+    <form id="contact-form" action="  https://formspree.io/f/mzdobqkk" method="post">                                 
+  <label for="name">Name:</label>
+  <input type="text" name="Name" id="name" placeholder="Joshua Jackson" required>
+  <label for="email">Email address:</label>
+  <input type="email" name="Email" id="email" placeholder="streetdon096@gmail.com" required>
+  <label for="number">Phone number:</label>
+  <input type="number" name="Phone" id="number" placeholder="0247416221" required>
+  <label for="message">Message:</label>
+  <textarea name="Message" rows="2" cols="25" placeholder="Enter your message here" required></textarea>
+  <button type="submit">Send Message</button>
+    </form>
+  </div>
+  <div class="footer">
+    &copy; 2026 Street Hub. All rights reserved.
+  </div>
+<script>
+  const form = document.getElementById('contact-form');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then((response) => {
+      if (response.ok) {
+        window.location.href = 'thankyou.html';
+      } else {
+        alert('Error sending message');
+      }
+    })
+    .catch((error) => {
+      alert('Error sending message');
+    });
+  });
+</script>
+</body>
+</html>
